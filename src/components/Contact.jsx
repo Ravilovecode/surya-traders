@@ -201,7 +201,7 @@ export default function Contact() {
           <div>
             <div className="label label-light">CONTACT</div>
             <h3 className="contact-title">Surya Traders</h3>
-            <div className="contact-sub">Merchant Exporter &amp; Supplier</div>
+            <div className="contact-sub">Exporter &amp; Supplier</div>
           </div>
           <div className="contact-lines">
             <div className="contact-line">

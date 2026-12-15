@@ -1,24 +1,9 @@
 import { catalogueUrl, certificates } from '../data.js';
 import { Icon, icons } from './Icons.jsx';
 
+// Logo only; falls back to the short code when there is no logo.
 function CertBody({ c }) {
-  return (
-    <>
-      <div className="cert-doc" aria-hidden="true">
-        <div className="cert-paper">
-          <span className="w70 dark" />
-          <span />
-          <span />
-          <span className="w80" />
-          <span className="seal" />
-        </div>
-      </div>
-      <div className="cert-code">{c.code}</div>
-      <div className="cert-name">{c.name}</div>
-      <div className="cert-no">{c.number}</div>
-      <div className="cert-action">{c.doc ? 'View document ↗' : 'Available on request'}</div>
-    </>
-  );
+  return c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : <span className="cert-code">{c.code}</span>;
 }
 
 export function Certifications() {
@@ -33,19 +18,19 @@ export function Certifications() {
             {anyDocs ? 'Click any document to view the certificate.' : 'Copies of all certificates are shared with buyers on request.'}
           </p>
         </div>
-        <div className="cert-grid">
-          {certificates.map((c) =>
-            c.doc ? (
-              <a key={c.code} href={c.doc} target="_blank" rel="noopener noreferrer" className="cert lift rv">
+        <ul className="cert-grid" aria-label="Registrations">
+          {certificates.map((c) => (
+            <li key={c.code} className="cert lift rv">
+              {c.doc ? (
+                <a href={c.doc} target="_blank" rel="noopener noreferrer" className="cert-link" aria-label={`${c.name}: view certificate`}>
+                  <CertBody c={c} />
+                </a>
+              ) : (
                 <CertBody c={c} />
-              </a>
-            ) : (
-              <div key={c.code} className="cert rv">
-                <CertBody c={c} />
-              </div>
-            )
-          )}
-        </div>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

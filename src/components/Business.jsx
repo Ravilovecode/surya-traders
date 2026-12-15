@@ -1,44 +1,5 @@
-import { reasons, regions, services, steps } from '../data.js';
+import { qaTests, reasons } from '../data.js';
 import { Icon, icons } from './Icons.jsx';
-
-export function Solutions() {
-  return (
-    <section id="solutions" className="section dark">
-      <div className="container">
-        <div className="section-head split rv">
-          <div>
-            <div className="label label-light">WHAT WE DO</div>
-            <h2 className="h2 h2-light">Export &amp; Business Solutions</h2>
-          </div>
-          <p className="body body-light">
-            One accountable partner from sourcing to shipment — for importers, distributors, supermarkets and brands.
-          </p>
-        </div>
-
-        <div className="services-grid">
-          {services.map((s) => (
-            <div key={s.title} className="service rv">
-              <div className="icon-ring">
-                <Icon d={s.icon} size={26} stroke="#E2B93B" width={1.5} />
-              </div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
-          <div className="service service-cta">
-            <div>
-              <div className="label label-dark">PARTNER WITH US</div>
-              <h3>Become Our Business Partner</h3>
-            </div>
-            <a href="#contact" className="btn btn-dark btn-sm">
-              Start a conversation →
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function WhyUs() {
   return (
@@ -65,72 +26,30 @@ export function WhyUs() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
 
-export function Process() {
-  return (
-    <section id="quality" className="section paper">
-      <div className="container">
-        <div className="section-head center rv">
-          <div className="label">FROM POND TO PORT</div>
-          <h2 className="h2">Quality &amp; Sourcing Process</h2>
-        </div>
-        <div className="process">
-          <div className="process-line" aria-hidden="true" />
-          <ol className="process-grid">
-            {steps.map((s) => (
-              <li key={s.n} className="step rv">
-                <div className="step-icon">
-                  <Icon d={s.icon} size={30} stroke="#E2B93B" width={1.5} />
-                </div>
-                <div className="step-n">STEP {s.n}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+        <div className="qa-panel rv">
+          <div className="qa-head">
+            <span className="qa-emblem" aria-hidden="true">
+              <Icon d={icons.shield} size={34} width={1.6} />
+            </span>
+            <div>
+              <div className="label label-light">QUALITY ASSURANCE</div>
+              <h3 className="qa-title">Tested at NABL-approved laboratories</h3>
+              <p className="qa-text">
+                Our quality assurance process includes test reports from NABL-approved laboratories, covering:
+              </p>
+            </div>
+          </div>
+          <ul className="qa-tests">
+            {qaTests.map((t, i) => (
+              <li key={t.name} className="qa-test rv" style={{ '--i': i }}>
+                <span className="qa-icon">
+                  <Icon d={icons[t.icon]} size={26} width={1.6} />
+                </span>
+                <span className="qa-name">{t.name}</span>
               </li>
             ))}
-          </ol>
-        </div>
-        <div className="center-row">
-          <span className="pill-note">
-            <Icon d={icons.flask} size={18} stroke="#B8901C" width={1.7} />
-            Lab test reports available on request.
-          </span>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Markets() {
-  return (
-    <section id="markets" className="section darker">
-      <div className="container">
-        <div className="section-head center rv">
-          <div className="label label-light">GLOBAL REACH</div>
-          <h2 className="h2 h2-light h2-italic">From India to the World</h2>
-          <p className="body body-light">
-            Shipping PURE GLOW makhana from Bihar to importers and distributors across five continents.
-          </p>
-        </div>
-        <div className="markets-inner">
-          <div className="markets-map rv">
-            <img src="/images/world-map.svg" alt="Dotted world map with export routes from Bihar, India" width="1200" height="440" loading="lazy" />
-          </div>
-          <div className="markets-regions rv">
-            {regions.map((r) => (
-              <div key={r.region}>
-                <div className="label label-light">{r.region}</div>
-                <ul className="chips">
-                  {r.countries.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

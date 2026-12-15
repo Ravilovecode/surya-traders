@@ -10,9 +10,9 @@ export default function About() {
             <span className="eyebrow-line" />
             ABOUT SURYA TRADERS
           </div>
-          <h2 className="h2">An Indian merchant exporter, built on lasting partnerships</h2>
+          <h2 className="h2">An Indian exporter &amp; supplier, built on lasting partnerships</h2>
           <p className="body-lg">
-            Surya Traders is an India-based merchant exporter specialising in premium makhana, marketed under our brand
+            Surya Traders is an India-based exporter &amp; supplier specialising in premium makhana, marketed under our brand
             PURE GLOW. We work closely with trusted processors and suppliers in Bihar to source products to buyer
             specifications, and handle grading, packaging and export documentation end-to-end.
           </p>
@@ -25,7 +25,7 @@ export default function About() {
           </blockquote>
           <div className="about-facts">
             <div>
-              <div className="fact-title">Merchant Exporter</div>
+              <div className="fact-title">Exporter &amp; Supplier</div>
               <div className="fact-sub">Sourcing to buyer specification</div>
             </div>
             <div>

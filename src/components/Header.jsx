@@ -59,18 +59,21 @@ export default function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const close = () => setOpen(false);
 
   return (
-    <header className="header">
+    <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container header-inner">
         <a href="#home" className="brand" onClick={close}>
           <img src="/images/logo.png" alt="PURE GLOW logo" className="brand-logo" />
-          <span className="brand-divider" aria-hidden="true" />
-          <span className="brand-text">
-            <span className="brand-by">BY</span>
-            <span className="brand-name">Surya Traders</span>
-          </span>
         </a>
 
         <nav className="nav-desktop" aria-label="Main">
@@ -89,7 +92,15 @@ export default function Header() {
         <div className="header-actions">
           <a className="btn btn-gold btn-sm header-cta" href="#contact">
             Request a Quote
+            <Icon d={icons.arrow} size={16} width={2.2} />
           </a>
+          <div className="brand-text">
+            <span className="brand-name">Surya Traders</span>
+            <span className="brand-gst">
+              <span className="brand-gst-label">GSTIN</span>
+              {contact.gst}
+            </span>
+          </div>
           <button
             type="button"
             className={`burger${open ? ' is-open' : ''}`}
@@ -114,6 +125,7 @@ export default function Header() {
                 className={active === item.href.slice(1) ? 'is-active' : undefined}
               >
                 {item.label}
+                <Icon d={icons.arrow} size={18} width={1.8} />
               </a>
             ))}
           </nav>

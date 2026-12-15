@@ -3,7 +3,8 @@ import Header, { TopBar } from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
 import { Grades, Categories } from './components/Products.jsx';
-import { Solutions, WhyUs, Process, Markets } from './components/Business.jsx';
+import Benefits from './components/Benefits.jsx';
+import { WhyUs } from './components/Business.jsx';
 import { Certifications, Catalogue } from './components/Certifications.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
@@ -46,12 +47,10 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
-        <Grades />
-        <Categories />
-        <Solutions />
         <WhyUs />
-        <Process />
-        <Markets />
+        <Grades />
+        <Benefits />
+        <Categories />
         <Certifications />
         <Catalogue />
         <Contact />

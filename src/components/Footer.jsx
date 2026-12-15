@@ -14,20 +14,17 @@ export default function Footer() {
             <nav aria-label="Quick links">
               <div className="label label-light">QUICK LINKS</div>
               <a href="#about">About</a>
-              <a href="#solutions">Export Solutions</a>
-              <a href="#quality">Quality &amp; Sourcing</a>
-              <a href="#markets">Markets</a>
               <a href="#certifications">Certifications</a>
               <a href="#contact">Contact</a>
             </nav>
             <nav aria-label="Products">
               <div className="label label-light">PRODUCTS</div>
-              <a href="#products">Makhana Grades (4–7 Suta)</a>
+              <a href="#products">Makhana Grades (4–6+ Suta)</a>
               <a href="#products">Raw Makhana</a>
               <a href="#products">Handpicked Makhana</a>
               <a href="#products">Regular Makhana</a>
               <a href="#products">Flavoured Makhana</a>
-              <a href="#solutions">Private Label</a>
+              <a href="#contact">Private Label</a>
             </nav>
             <div className="footer-contact">
               <div className="label label-light">CONTACT</div>

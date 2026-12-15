@@ -36,20 +36,48 @@ export const nav = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Products', href: '#products' },
-  { label: 'Export Solutions', href: '#solutions' },
-  { label: 'Quality & Sourcing', href: '#quality' },
-  { label: 'Markets', href: '#markets' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 
+// Hero banner: the two markets we serve. `icon` is a key from components/Icons.jsx.
+export const reach = [
+  {
+    label: 'DOMESTIC',
+    title: 'Pan-India Supply',
+    text: 'Wholesalers, retailers & brands across India',
+    icon: 'truck',
+  },
+  {
+    label: 'INTERNATIONAL',
+    title: 'Global Export',
+    text: 'Importers & distributors worldwide · FOB / CIF',
+    icon: 'globe',
+  },
+];
+
 export const registrations = ['IEC', 'APEDA', 'FSSAI', 'MSME', 'GST', 'DGFT', 'ICEGATE'];
 
+// 1 Suta = 1/8 inch = 3.175 mm (bead diameter). HP = hand-picked.
+export const suta = { mm: 3.175 };
+
+// Grade cards. `image`: tall product photo in /public/images/grades.
 export const grades = [
-  { name: '4 Suta', size: '12–15 MM', position: 'Regular / Economical', bead: 62, premium: false },
-  { name: '5 Suta', size: '15–18 MM', position: 'Standard', bead: 78, premium: false },
-  { name: '6 Suta', size: '18–21 MM', position: 'Premium', bead: 94, premium: true },
-  { name: '7 Suta', size: 'ABOVE 21 MM', position: 'Extra Large / Premium', bead: 112, premium: true },
+  { name: '4 HP', image: '/images/grades/4-hp.jpg', suta: '4 Suta', size: '12.7–15.9 mm', position: 'Small size · Hand-picked', premium: false },
+  { name: '5+ Non-HP', image: '/images/grades/5-plus-non-hp.jpg', suta: '5+ Suta', size: '15.9 mm +', position: 'Medium to large size', premium: false },
+  { name: '6+ HP', image: '/images/grades/6-plus-hp.jpg', suta: '6+ Suta', size: '19.1 mm +', position: 'Large size · Hand-picked', premium: true },
+  { name: '6+ Export', image: '/images/grades/6-plus-export.jpg', suta: '6+ Suta', size: '19.1 mm +', position: 'Large, export-grade selection', premium: true },
+];
+
+export const benefits = [
+  'High in Fibre',
+  'Low in Calories',
+  'Gluten-Free',
+  'GMO-Free',
+  'Vegan',
+  'Rich in Antioxidants',
+  'No Added Preservatives',
+  'Healthy Snacking Alternative',
 ];
 
 // `image`: path to a photo in /public/images. Empty shows a coloured panel.
@@ -147,6 +175,15 @@ export const services = [
   },
 ];
 
+// Quality assurance: test reports from NABL-approved laboratories. `icon` keys are in Icons.jsx.
+export const qaTests = [
+  { name: 'Moisture Test', icon: 'drop' },
+  { name: 'Microbial Test', icon: 'microbe' },
+  { name: 'Shelf Life Test', icon: 'hourglass' },
+  { name: 'Heavy Metal Test', icon: 'ingot' },
+  { name: 'Pesticide Residue Test', icon: 'leafDrops' },
+];
+
 export const reasons = [
   { n: '01', title: 'Direct sourcing from Bihar', text: 'Sourced from Bihar — the heart of India’s makhana production.' },
   { n: '02', title: 'Careful grading & sorting', text: 'Lots sorted by Suta size for uniform, consistent quality.' },
@@ -205,14 +242,15 @@ export const regions = [
 
 // `doc`: path to a scanned certificate in /public (e.g. '/certificates/iec.pdf').
 // Empty shows "Available on request" instead of a link.
+// Registration cards show only the logo. `logo`: file in /public/images/certs (empty shows the code instead);
+// `name` is used as the image's alt text; `doc`: optional link to a certificate PDF/image.
 export const certificates = [
-  { code: 'IEC', name: 'Importer Exporter Code', number: 'GUMPD7087J', doc: '' },
-  { code: 'APEDA', name: 'Agri-Export Development Authority', number: '[Reg. No.]', doc: '' },
-  { code: 'FSSAI', name: 'Food Safety & Standards Authority', number: '[Licence No.]', doc: '' },
-  { code: 'MSME', name: 'Ministry of MSME, Govt. of India', number: '[Udyam No.]', doc: '' },
-  { code: 'GST', name: 'Goods & Services Tax', number: '20GUMPD7087J1ZB', doc: '' },
-  { code: 'DGFT', name: 'Directorate General of Foreign Trade', number: '[Reg. No.]', doc: '' },
-  { code: 'ICEGATE', name: 'Indian Customs EDI Gateway', number: '[Reg. No.]', doc: '' },
+  { code: 'IEC', name: 'Importer Exporter Code, Directorate General of Foreign Trade', logo: '/images/certs/dgft.png', doc: '' },
+  { code: 'APEDA', name: 'APEDA, Agricultural & Processed Food Products Export Development Authority', logo: '/images/certs/apeda.png', doc: '' },
+  { code: 'FSSAI', name: 'FSSAI, Food Safety & Standards Authority of India', logo: '/images/certs/fssai.png', doc: '' },
+  { code: 'MSME', name: 'Ministry of Micro, Small & Medium Enterprises, Govt. of India', logo: '/images/certs/msme.svg', doc: '' },
+  { code: 'GST', name: 'GST, Goods & Services Tax', logo: '/images/certs/gst.png', doc: '' },
+  { code: 'MAKE IN INDIA', name: 'Make in India, Government of India', logo: '/images/certs/make-in-india.png', doc: '' },
 ];
 
 export const countries = [
@@ -227,9 +265,9 @@ export const dialCodes = ['+971', '+966', '+974', '+968', '+965', '+973', '+44',
 export const products = ['Raw Makhana', 'Handpicked Makhana', 'Regular Makhana', 'Flavoured Makhana', 'Private Label'];
 
 export const gradeOptions = [
-  '4 Suta (12–15 mm)',
-  '5 Suta (15–18 mm)',
-  '6 Suta (18–21 mm)',
-  '7 Suta (above 21 mm)',
+  '4 HP · 4 Suta (12.7–15.9 mm)',
+  '5+ Non-HP · 5 Suta & above (15.9 mm +)',
+  '6+ HP · 6 Suta & above (19.1 mm +)',
+  '6+ Export · 6 Suta & above (19.1 mm +)',
   'Not sure — please advise',
 ];

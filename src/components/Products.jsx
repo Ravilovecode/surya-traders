@@ -1,9 +1,9 @@
-import { categories, flavours, grades } from '../data.js';
+import { categories, flavours, grades, suta } from '../data.js';
 import { Icon, icons } from './Icons.jsx';
 
 export function Grades() {
   return (
-    <section id="products" className="section">
+    <section id="products" className="section paper">
       <div className="container">
         <div className="section-head center rv">
           <div className="label">PRODUCT SPECIFICATION</div>
@@ -21,24 +21,36 @@ export function Grades() {
           </p>
         </div>
 
+        <div className="suta-note rv" role="note">
+          <span className="suta-eq">
+            <b>1 Suta</b> = <b>{suta.mm} mm</b>
+          </span>
+          <span className="suta-sep" aria-hidden="true" />
+          <span>
+            <b>HP</b> = Hand-picked
+          </span>
+        </div>
+
         <div className="grades-grid">
           {grades.map((g) => (
             <article key={g.name} className={`grade-card lift rv${g.premium ? ' is-premium' : ''}`}>
-              {g.premium && <span className="grade-flag">PREMIUM</span>}
-              <div className="grade-visual" aria-hidden="true">
-                <div className="grade-ring" />
-                <div className="grade-bead" style={{ '--d': `${g.bead}px` }} />
+              <div className="grade-media">
+                <img
+                  src={g.image}
+                  alt={`${g.name} makhana, ${g.position.toLowerCase()}`}
+                  className="grade-photo"
+                  width="640"
+                  height="1137"
+                  loading="lazy"
+                />
+                {g.premium && <span className="grade-flag">PREMIUM</span>}
               </div>
               <div className="grade-size">
-                <span />
-                {g.size}
-                <span />
+                {g.suta} · {g.size}
               </div>
               <h3 className="grade-name">{g.name}</h3>
-              <p className="grade-pos">{g.position}</p>
-              <div className="grade-rule" />
               <a href="#contact" className="grade-link">
-                Request a Quote <Icon d={icons.arrow} size={16} width={2} />
+                Request a Quote <Icon d={icons.arrow} size={15} width={2} />
               </a>
             </article>
           ))}
